@@ -1,5 +1,5 @@
 import { expect, Locator, Page } from '@playwright/test';
-import { PIXBANK_URL } from './config';
+import { HORARIO_COMERCIAL, PIXBANK_URL } from './config';
 
 /** Page Object do app web do PixBank. */
 export class PixBankPage {
@@ -14,6 +14,8 @@ export class PixBankPage {
   }
 
   async abrir() {
+    // O app usa o relógio do servidor. Sem fixar o horário, depois das 20h o limite noturno barra o Pix alto.
+    await this.page.setExtraHTTPHeaders({ 'X-Relogio': HORARIO_COMERCIAL });
     await this.page.goto(PIXBANK_URL);
   }
 
